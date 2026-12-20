@@ -1,0 +1,52 @@
+[
+  {
+    "input": "saa-1234",
+    "normalized": "SAA1234",
+    "valid": true
+  },
+  {
+    "input": "SAA 1234",
+    "normalized": "SAA1234",
+    "valid": true
+  },
+  {
+    "input": "sbd.1357",
+    "normalized": "SBD1357",
+    "valid": true
+  },
+  {
+    "input": "ab",
+    "normalized": "AB",
+    "valid": false
+  },
+  {
+    "input": "abc",
+    "normalized": "ABC",
+    "valid": true
+  },
+  {
+    "input": "ABCDEFGHIJ",
+    "normalized": "ABCDEFGHIJ",
+    "valid": true
+  },
+  {
+    "input": "ABCDEFGHIJK",
+    "normalized": "ABCDEFGHIJK",
+    "valid": false
+  },
+  {
+    "input": "ñandú1",
+    "normalized": "ÑANDÚ1",
+    "valid": false
+  },
+  {
+    "input": "",
+    "normalized": "",
+    "valid": false
+  },
+  {
+    "input": " a b c ",
+    "normalized": "ABC",
+    "valid": true
+  }
+]

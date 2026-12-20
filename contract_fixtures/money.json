@@ -1,0 +1,391 @@
+{
+  "lines": [
+    {
+      "input": {
+        "quantity": 1,
+        "unitPrice": 100
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "100.00",
+        "lineTax": "22.00",
+        "lineTotal": "122.00"
+      }
+    },
+    {
+      "input": {
+        "quantity": 1.5,
+        "unitPrice": 333.33
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "500.00",
+        "lineTax": "110.00",
+        "lineTotal": "610.00"
+      }
+    },
+    {
+      "input": {
+        "quantity": 3,
+        "unitPrice": 0.01,
+        "taxRate": 0.1
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "0.03",
+        "lineTax": "0.00",
+        "lineTotal": "0.03"
+      }
+    },
+    {
+      "input": {
+        "quantity": 2,
+        "unitPrice": 1234.56,
+        "discountPct": 0.1,
+        "taxRate": 0.22
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "2222.21",
+        "lineTax": "488.89",
+        "lineTotal": "2711.10"
+      }
+    },
+    {
+      "input": {
+        "quantity": 0.33,
+        "unitPrice": 99.99,
+        "discountPct": 0.0725,
+        "taxRate": 0
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "30.60",
+        "lineTax": "0.00",
+        "lineTotal": "30.60"
+      }
+    },
+    {
+      "input": {
+        "quantity": 7,
+        "unitPrice": 0.05,
+        "discountPct": 0.5
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "0.18",
+        "lineTax": "0.04",
+        "lineTotal": "0.22"
+      }
+    },
+    {
+      "input": {
+        "quantity": 12.5,
+        "unitPrice": 1999.99,
+        "discountPct": 0.15,
+        "taxRate": 0.1
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "21249.89",
+        "lineTax": "2124.99",
+        "lineTotal": "23374.88"
+      }
+    },
+    {
+      "input": {
+        "quantity": 99999.99,
+        "unitPrice": 99999999.99,
+        "taxRate": 0
+      },
+      "result": {
+        "ok": false,
+        "code": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "input": {
+        "quantity": 1,
+        "unitPrice": 0.15,
+        "taxRate": 0.1
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "0.15",
+        "lineTax": "0.02",
+        "lineTotal": "0.17"
+      }
+    },
+    {
+      "input": {
+        "quantity": 1,
+        "unitPrice": 0.05,
+        "taxRate": 0.1
+      },
+      "result": {
+        "ok": true,
+        "lineSubtotal": "0.05",
+        "lineTax": "0.01",
+        "lineTotal": "0.06"
+      }
+    },
+    {
+      "input": {
+        "quantity": 1,
+        "unitPrice": 1.005
+      },
+      "result": {
+        "ok": false,
+        "code": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "input": {
+        "quantity": 0,
+        "unitPrice": 10
+      },
+      "result": {
+        "ok": false,
+        "code": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "input": {
+        "quantity": 1,
+        "unitPrice": 10,
+        "discountPct": 1.5
+      },
+      "result": {
+        "ok": false,
+        "code": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "input": {
+        "quantity": 1,
+        "unitPrice": 10,
+        "taxRate": 0.21
+      },
+      "result": {
+        "ok": false,
+        "code": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "input": {
+        "quantity": 1.005,
+        "unitPrice": 10
+      },
+      "result": {
+        "ok": false,
+        "code": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "input": {
+        "quantity": 1,
+        "unitPrice": 100000000
+      },
+      "result": {
+        "ok": false,
+        "code": "OUT_OF_RANGE"
+      }
+    }
+  ],
+  "estimates": [
+    {
+      "items": [
+        {
+          "quantity": 1.5,
+          "unitPrice": 333.33
+        },
+        {
+          "quantity": 2,
+          "unitPrice": 1234.56,
+          "discountPct": 0.1,
+          "taxRate": 0.22
+        },
+        {
+          "quantity": 12.5,
+          "unitPrice": 1999.99,
+          "discountPct": 0.15,
+          "taxRate": 0.1
+        }
+      ],
+      "result": {
+        "ok": true,
+        "lines": [
+          {
+            "lineSubtotal": "500.00",
+            "lineTax": "110.00",
+            "lineTotal": "610.00"
+          },
+          {
+            "lineSubtotal": "2222.21",
+            "lineTax": "488.89",
+            "lineTotal": "2711.10"
+          },
+          {
+            "lineSubtotal": "21249.89",
+            "lineTax": "2124.99",
+            "lineTotal": "23374.88"
+          }
+        ],
+        "subtotal": "23972.10",
+        "taxTotal": "2723.88",
+        "total": "26695.98"
+      }
+    },
+    {
+      "items": [
+        {
+          "quantity": 1,
+          "unitPrice": 0.15,
+          "taxRate": 0.1
+        },
+        {
+          "quantity": 1,
+          "unitPrice": 0.05,
+          "taxRate": 0.1
+        },
+        {
+          "quantity": 3,
+          "unitPrice": 0.01,
+          "taxRate": 0.1
+        }
+      ],
+      "result": {
+        "ok": true,
+        "lines": [
+          {
+            "lineSubtotal": "0.15",
+            "lineTax": "0.02",
+            "lineTotal": "0.17"
+          },
+          {
+            "lineSubtotal": "0.05",
+            "lineTax": "0.01",
+            "lineTotal": "0.06"
+          },
+          {
+            "lineSubtotal": "0.03",
+            "lineTax": "0.00",
+            "lineTotal": "0.03"
+          }
+        ],
+        "subtotal": "0.23",
+        "taxTotal": "0.03",
+        "total": "0.26"
+      }
+    },
+    {
+      "items": [
+        {
+          "quantity": 1,
+          "unitPrice": 100
+        }
+      ],
+      "result": {
+        "ok": true,
+        "lines": [
+          {
+            "lineSubtotal": "100.00",
+            "lineTax": "22.00",
+            "lineTotal": "122.00"
+          }
+        ],
+        "subtotal": "100.00",
+        "taxTotal": "22.00",
+        "total": "122.00"
+      }
+    },
+    {
+      "items": [],
+      "result": {
+        "ok": true,
+        "lines": [],
+        "subtotal": "0.00",
+        "taxTotal": "0.00",
+        "total": "0.00"
+      }
+    },
+    {
+      "items": [
+        {
+          "quantity": 1,
+          "unitPrice": 100
+        },
+        {
+          "quantity": 0,
+          "unitPrice": 10
+        }
+      ],
+      "result": {
+        "ok": false,
+        "code": "INVALID_AMOUNT"
+      }
+    }
+  ],
+  "format": [
+    {
+      "amount": "0.00",
+      "currency": "UYU",
+      "text": "$ 0,00"
+    },
+    {
+      "amount": "0.00",
+      "currency": "USD",
+      "text": "US$ 0,00"
+    },
+    {
+      "amount": "0.50",
+      "currency": "UYU",
+      "text": "$ 0,50"
+    },
+    {
+      "amount": "0.50",
+      "currency": "USD",
+      "text": "US$ 0,50"
+    },
+    {
+      "amount": "1.00",
+      "currency": "UYU",
+      "text": "$ 1,00"
+    },
+    {
+      "amount": "1.00",
+      "currency": "USD",
+      "text": "US$ 1,00"
+    },
+    {
+      "amount": "1234.50",
+      "currency": "UYU",
+      "text": "$ 1.234,50"
+    },
+    {
+      "amount": "1234.50",
+      "currency": "USD",
+      "text": "US$ 1.234,50"
+    },
+    {
+      "amount": "1234567.50",
+      "currency": "UYU",
+      "text": "$ 1.234.567,50"
+    },
+    {
+      "amount": "1234567.50",
+      "currency": "USD",
+      "text": "US$ 1.234.567,50"
+    },
+    {
+      "amount": "999999999999.99",
+      "currency": "UYU",
+      "text": "$ 999.999.999.999,99"
+    },
+    {
+      "amount": "999999999999.99",
+      "currency": "USD",
+      "text": "US$ 999.999.999.999,99"
+    }
+  ]
+}

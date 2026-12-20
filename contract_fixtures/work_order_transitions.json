@@ -1,0 +1,3377 @@
+{
+  "statuses": [
+    "RECEIVED",
+    "DIAGNOSING",
+    "AWAITING_APPROVAL",
+    "IN_REPAIR",
+    "WAITING_PARTS",
+    "READY_FOR_PICKUP",
+    "DELIVERED",
+    "CANCELLED"
+  ],
+  "transitions": {
+    "RECEIVED": [
+      "DIAGNOSING",
+      "CANCELLED"
+    ],
+    "DIAGNOSING": [
+      "AWAITING_APPROVAL",
+      "IN_REPAIR",
+      "CANCELLED"
+    ],
+    "AWAITING_APPROVAL": [
+      "IN_REPAIR",
+      "DIAGNOSING",
+      "CANCELLED"
+    ],
+    "IN_REPAIR": [
+      "WAITING_PARTS",
+      "READY_FOR_PICKUP"
+    ],
+    "WAITING_PARTS": [
+      "IN_REPAIR"
+    ],
+    "READY_FOR_PICKUP": [
+      "DELIVERED",
+      "IN_REPAIR"
+    ],
+    "DELIVERED": [],
+    "CANCELLED": []
+  },
+  "publicLabels": [
+    {
+      "status": "RECEIVED",
+      "showWaitingParts": false,
+      "label": "Recibido"
+    },
+    {
+      "status": "RECEIVED",
+      "showWaitingParts": true,
+      "label": "Recibido"
+    },
+    {
+      "status": "DIAGNOSING",
+      "showWaitingParts": false,
+      "label": "En diagnóstico"
+    },
+    {
+      "status": "DIAGNOSING",
+      "showWaitingParts": true,
+      "label": "En diagnóstico"
+    },
+    {
+      "status": "AWAITING_APPROVAL",
+      "showWaitingParts": false,
+      "label": "Esperando tu aprobación"
+    },
+    {
+      "status": "AWAITING_APPROVAL",
+      "showWaitingParts": true,
+      "label": "Esperando tu aprobación"
+    },
+    {
+      "status": "IN_REPAIR",
+      "showWaitingParts": false,
+      "label": "En reparación"
+    },
+    {
+      "status": "IN_REPAIR",
+      "showWaitingParts": true,
+      "label": "En reparación"
+    },
+    {
+      "status": "WAITING_PARTS",
+      "showWaitingParts": false,
+      "label": "En reparación"
+    },
+    {
+      "status": "WAITING_PARTS",
+      "showWaitingParts": true,
+      "label": "Esperando repuestos"
+    },
+    {
+      "status": "READY_FOR_PICKUP",
+      "showWaitingParts": false,
+      "label": "Listo para retirar"
+    },
+    {
+      "status": "READY_FOR_PICKUP",
+      "showWaitingParts": true,
+      "label": "Listo para retirar"
+    },
+    {
+      "status": "DELIVERED",
+      "showWaitingParts": false,
+      "label": "Entregado"
+    },
+    {
+      "status": "DELIVERED",
+      "showWaitingParts": true,
+      "label": "Entregado"
+    },
+    {
+      "status": "CANCELLED",
+      "showWaitingParts": false,
+      "label": "Cancelado"
+    },
+    {
+      "status": "CANCELLED",
+      "showWaitingParts": true,
+      "label": "Cancelado"
+    }
+  ],
+  "evaluate": [
+    {
+      "from": "RECEIVED",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "RECEIVED",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "AWAITING_APPROVAL",
+          "IN_REPAIR",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "APPROVAL_REQUIRED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": true
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": true,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": true
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR",
+          "DIAGNOSING",
+          "CANCELLED"
+        ]
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "AWAITING_APPROVAL",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "IN_REPAIR",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "WAITING_PARTS",
+          "READY_FOR_PICKUP"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "WAITING_PARTS",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "SAME_STATUS",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": true,
+        "approvalOverrideUsed": false,
+        "approvedByEstimate": false
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "READY_FOR_PICKUP",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "NOT_ALLOWED",
+        "allowed": [
+          "DELIVERED",
+          "IN_REPAIR"
+        ]
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "DELIVERED",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "RECEIVED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "RECEIVED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "DIAGNOSING",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "DIAGNOSING",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "AWAITING_APPROVAL",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "IN_REPAIR",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "IN_REPAIR",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "WAITING_PARTS",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "READY_FOR_PICKUP",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "DELIVERED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "DELIVERED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "CANCELLED",
+      "approvalOverride": false,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": false,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    },
+    {
+      "from": "CANCELLED",
+      "to": "CANCELLED",
+      "approvalOverride": true,
+      "estimateApproved": true,
+      "result": {
+        "ok": false,
+        "reason": "TERMINAL_STATUS",
+        "allowed": []
+      }
+    }
+  ]
+}

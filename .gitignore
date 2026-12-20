@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+.vscode/
+node_modules/
+*.log
+# Secretos y credenciales de Firebase por flavor (nunca al repo)
+**/google-services.json
+**/GoogleService-Info.plist
+*.jks
+*.keystore
+key.properties
+
+# Config local de entorno con valores propios (las plantillas env/*.json sí se versionan)
+apps/mobile/env/*.local.json
